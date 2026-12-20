@@ -1,7 +1,6 @@
 services:
   migu-video:
-    build: .
-    image: brian9909/migu_video:latest
+    image: ghcr.io/brian099/migu_live:latest
     container_name: migu_video
     restart: always
     ports:
