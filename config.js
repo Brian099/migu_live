@@ -9,6 +9,8 @@ let rateType = parseInt(process.env.mrateType || 3);
 const port = process.env.mport || 1234;
 const host = (process.env.mhost || "").trim();
 const debug = process.env.mdebug || false;
+// 是否刷新token，可能是导致封号的原因
+const mrefreshToken = process.env.mrefreshToken || false;
 const pass = (process.env.mpass || "").trim();
 const enableHDR = process.env.menableHDR || true;
 const enableH265 = process.env.menableH265 || true;
@@ -62,6 +64,7 @@ export {
   host,
   rateType,
   debug,
+  mrefreshToken,
   pass,
   enableHDR,
   programInfoUpdateInterval,

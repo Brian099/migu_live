@@ -1,5 +1,5 @@
 // 更新时间
-const repoLinkUpdateTimestamp = 1776745140655
+const repoLinkUpdateTimestamp = 1786231527505
 // 回放
 const cntvNames = {
   "CCTV1综合": "cctv1",
@@ -42,7 +42,7 @@ const domainWhiteList = [
   "nklive.nbs.cn",
   "stream.thmz.com",
   "jwcdnqx.hebyun.com.cn",
-  "hlsal-ldvt.qing.mgtv.com"
+  "hlsal-ldvt.qing.mgtv.com",
 ]
 
 export { cntvNames, domainWhiteList, repoLinkUpdateTimestamp }

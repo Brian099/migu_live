@@ -98,14 +98,14 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 配置探测 API (免密)
-  if (url === "/api/config" && method === "GET") {
+  if (url === "/api/config" && (method === "GET" || method === "HEAD")) {
     res.writeHead(200, { "Content-Type": "application/json;charset=UTF-8" });
     res.end(JSON.stringify({ needsPass: pass !== "" }));
     return;
   }
 
   // 1. 获取频道数据 API
-  if (url === "/api/channels" && method === "GET") {
+  if (url === "/api/channels" && (method === "GET" || method === "HEAD")) {
     const fs = await import("node:fs");
     const filePath = `${process.cwd()}/interface.txt`;
     let channels = [];
@@ -141,7 +141,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 获取已保存的分组配置 API
-  if (url === "/api/groups" && method === "GET") {
+  if (url === "/api/groups" && (method === "GET" || method === "HEAD")) {
     const fs = await import("node:fs");
     const path = await import("node:path");
     const configPath = path.join(process.cwd(), "data", "groups.json");
@@ -182,7 +182,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 获取已保存的用户账号与画质配置 API
-  if (url === "/api/user-config" && method === "GET") {
+  if (url === "/api/user-config" && (method === "GET" || method === "HEAD")) {
     res.writeHead(200, { "Content-Type": "application/json;charset=UTF-8" });
     res.end(JSON.stringify({ userId, token, rateType }));
     return;
@@ -212,7 +212,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 2. 获取本地台标列表 API
-  if (url === "/api/logos" && method === "GET") {
+  if (url === "/api/logos" && (method === "GET" || method === "HEAD")) {
     const fs = await import("node:fs");
     const path = await import("node:path");
     const logoDir = path.join(process.cwd(), "channel_logo");
@@ -314,15 +314,8 @@ const server = http.createServer(async (req, res) => {
   // printGreen("")
   printMagenta("请求地址：" + url)
 
-  if (method === "HEAD") {
-    res.writeHead(200, {
-      "Content-Type": "application/json;charset=UTF-8",
-    });
-    res.end();
-    return;
-  }
-
-  if (method != "GET") {
+  // HEAD shares GET routing; Node's HTTP server omits the response body.
+  if (method != "GET" && method != "HEAD") {
     res.writeHead(200, { 'Content-Type': 'application/json;charset=UTF-8' });
     res.end(JSON.stringify({
       data: '请使用GET请求',
@@ -331,7 +324,7 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
-  const interfaceList = "/interface.txt,/m3u,/txt,/playback.xml"
+  const interfaceList = "/interface.txt,/m3u,/txt,/playback.xml,/main.m3u"
 
   // 接口
   if (interfaceList.indexOf(url) !== -1) {

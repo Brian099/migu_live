@@ -28,6 +28,10 @@ function interfaceStr(url, headers, urlUserId, urlToken, searchParams) {
       result.contentType = "audio/x-mpegurl; charset=utf-8"
       break;
 
+    case "/main.m3u":
+      result.contentType = "application/octet-stream; charset=utf-8"
+      break;
+
     default:
       break;
   }
@@ -59,7 +63,7 @@ function interfaceStr(url, headers, urlUserId, urlToken, searchParams) {
   }
 
   if (groupFilter && groupFilter !== "全部") {
-    if (url === "/m3u" || url.endsWith("interface.txt")) {
+    if (url === "/m3u" || url === "/main.m3u" || url.endsWith("interface.txt")) {
       content = filterM3UByGroup(content, groupFilter);
     } else if (url === "/txt" || url.endsWith("interfaceTXT.txt")) {
       content = filterTXTByGroup(content, groupFilter);
@@ -194,7 +198,7 @@ async function channel(url, urlUserId, urlToken, requestRateType) {
   let resObj = {}
   try {
     // 未登录请求720p
-    if (currentRateType >= 3 && (urlUserId == "" || urlToken == "")) {
+    if (currentRateType >= 3 && (!urlUserId || !urlToken)) {
       resObj = await getAndroidURL720p(pid)
     } else {
       resObj = await getAndroidURL(urlUserId, urlToken, pid, currentRateType)
